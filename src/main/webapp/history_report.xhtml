@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	template="/templates/main.xhtml">
+	<ui:define name="title">
+		<title>#{language.history_report}</title>
+	</ui:define>
+	<ui:define name="script">
+		<script>
+	    $(document).ready(function() {
+	    	$('#history_report').addClass('active');
+	    });
+ 	    </script>
+	</ui:define>
+	<ui:define name="content">
+
+		<div class="row">
+			<h:form id="search_form">
+				<div class="col-lg-12">
+					<h3 class="page-header">#{language.history_report}</h3>
+				</div>
+
+				<div class="col-lg-12">
+					<ol class="breadcrumb">
+						<li class="active"><i class="fa fa-home"></i>
+							#{language.home}</li>
+						<li class="active"><i class="fa fa-list-ol"></i>
+							#{language.history_report}</li>
+						<a class="accordion-toggle pull-right" data-toggle="collapse"
+							data-parent="#accordion" href="#collapse1"> <span
+							class="collapse-icon fa fa-plus"></span> #{language.search}
+						</a>
+
+					</ol>
+
+				</div>
+				<div class="col-lg-12">
+					<div id="collapse1"
+						class="panel-collapse collapse out row search-adv">
+						<p:outputPanel id="search_adv">
+							<div class="col-lg-6">
+								<div class="form-group">
+									<label class="control-label">#{language.product_code}</label>
+									<p:inputText value="#{historyReportController.searchCode}"
+										size="16" styleClass=" form-control" />
+								</div>
+								<div class="form-group">
+									<label class="control-label">#{language.product_name}</label>
+									<p:inputText value="#{historyReportController.searchName}"
+										size="16" styleClass=" form-control" />
+								</div>
+								<div class="form-group">
+									<label class="control-label">#{language.consumer_code}</label>
+									<p:inputText value="#{historyReportController.searchConsumerCode}"
+										size="16" styleClass=" form-control" />
+								</div>
+								<div class="form-group">
+									<label class="control-label">#{language.consumer_name}</label>
+									<p:inputText value="#{historyReportController.searchConsumerName}"
+										size="16" styleClass=" form-control" />
+								</div>
+								<div class="form-group">
+		                        	<label  class="control-label">#{language.gender}</label>
+		                        	<p:selectOneMenu  value="#{historyReportController.searchGender}" 
+		                               styleClass=" combobox-control">
+		                               <f:selectItem itemLabel="#{language.select}" itemValue="#{-1}"></f:selectItem>
+							            <f:selectItem  itemLabel="Nam" itemValue="#{1}" />
+							            <f:selectItem  itemLabel="Nữ" itemValue="#{0}" />
+							        </p:selectOneMenu> 
+		                        	
+		                        </div>
+<!-- 								<div class="form-group"> -->
+<!-- 									<label class="control-label">#{language.consumer}</label> -->
+<!-- 									<p:selectOneMenu value="#{historyReportController.searchConsumerCode}" -->
+<!-- 										styleClass=" combobox-control"> -->
+<!-- 										<f:selectItem itemLabel="#{language.select}" -->
+<!-- 											itemValue="#{null}"></f:selectItem> -->
+<!-- 										<f:selectItems value="#{consumerListController.model}" var="item" -->
+<!-- 											itemLabel="#{item.name}" itemValue="#{item.code}" /> -->
+<!-- 									</p:selectOneMenu> -->
+
+<!-- 								</div> -->
+								
+								
+							</div>
+							<div class="col-lg-6">
+								<div class="form-group">
+									<label class="control-label">#{language.phone_number}</label>
+									<p:inputText value="#{historyReportController.searchPhone}"
+										size="16" styleClass=" form-control" />
+								</div>
+								<div class="form-group">
+									<label class="control-label">Lần CS</label>
+									<p:inputText value="#{historyReportController.caredNo}"
+										size="16" styleClass=" form-control" />
+								</div>
+								<div class="form-group">
+									<label class="control-label">#{language.birthday}</label>
+									<p:calendar value="#{historyReportController.searchBirthday}"
+										navigator="true" size="16" styleClass="calendar-control"
+										locale="vi" />
+								</div>
+								<div class="form-group">
+									<label class="control-label">#{language.from_date}</label>
+									<p:calendar value="#{historyReportController.from}"
+										navigator="true" size="16" styleClass="calendar-control"
+										locale="vi" />
+								</div>
+								<div class="form-group">
+									<label class="control-label">#{language.to_date}</label>
+									<p:calendar value="#{historyReportController.to}" navigator="true"
+										size="16" styleClass="calendar-control" locale="vi" />
+								</div>
+							</div>
+							<div class="col-lg-12">
+								<div class="row-fluid text-center">
+									<p:commandLink value="#{language.search}"
+										actionListener="#{historyReportController.searchAd()}"
+										ajax="true" process=":search_form" update=":data_form"
+										styleClass="btn btn-primary btn-large hidden-print" />
+									<p:spacer height="10" width="10" />
+									<p:commandLink value="#{language.reset}"
+										actionListener="#{historyReportController.resetSearchForm()}"
+										ajax="true" process="@this" update=":search_form:search_adv"
+										styleClass="btn btn-primary btn-large hidden-print" />
+								</div>
+							</div>
+
+						</p:outputPanel>
+
+					</div>
+					<div class="row">
+                    	
+                    	<p:outputPanel class="col-lg-8" >
+	                    	<h:panelGroup id="btnMultipleDelete">
+<!-- 	                    	<p:commandLink value="#{language.add}" action="consumer?faces-redirect=true" ajax="true" process="@this" -->
+<!-- 	                                               styleClass="fa fa-plus"   title="#{language.add}" alt="#{language.add}"> -->
+	                                       
+<!-- 	                                    </p:commandLink> -->
+                    	<p:spacer height="10" width="10"/>
+				            <p:commandLink value="Chỉ định"  process="@this :data_form"  update=":data_form:dlg"
+	                                               styleClass="fa fa-hand-o-right"  rendered="#{historyReportController.selectedList.size() > 0}" oncomplete="PF('assignDlg').show()"  title="Chỉ định nhân viên chăm sóc">
+	                                    </p:commandLink>
+				        	</h:panelGroup>
+                    	</p:outputPanel>
+                    	<p:outputPanel class="col-lg-4" >
+                    		
+                    	</p:outputPanel>
+                    	
+                    	</div>
+
+
+
+				</div>
+			</h:form>
+		</div>
+
+		<!-- /.row -->
+
+		<div class="row">
+			<!--                     <div class="col-lg-12 panel panel-default panel-search"> -->
+			<div class="col-lg-12">
+				<div class="table-responsive">
+					<h:form id="data_form">
+						<p:dataTable var="item" value="#{historyReportController.lazyModel}"
+							reflow="true" emptyMessage="#{language.no_record_found}" rowSelectMode="checkbox"
+							rowIndexVar="index" lazy="true" scrollable="true" 
+							tableStyleClass="table ui-custom-header" resizableColumns="true"
+							selection="#{historyReportController.selectedList}"
+							rowKey="#{item.id}" rows="50" paginator="true" id="history"
+							styleClass="content-panelgrid" paginatorPosition="bottom"
+							paginatorTemplate="{Exporters} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {CurrentPageReport}">
+							<p:ajax event="toggleSelect"  process="@this"  update=":search_form:btnMultipleDelete"/>
+                            <p:ajax event="rowSelectCheckbox" process="@this" update=":search_form:btnMultipleDelete"/>
+                            <p:ajax event="rowUnselectCheckbox" process="@this" update=":search_form:btnMultipleDelete"/>
+<!-- 							<p:ajax event="rowSelect" process="@this" update=":search_form:btnMultipleDelete" -->
+<!-- 								 /> -->
+<!-- 							<p:ajax event="rowUnselect" process="@this" update=":search_form:btnMultipleDelete" -->
+<!-- 								 /> -->
+							<f:facet name="{Exporters}" class="float-left">
+								<h:commandLink>
+									<p:graphicImage url="/resources/images/excel.png" width="24" />
+									<p:dataExporter type="xlsx" target="history" fileName="Lich_su_mua_hang" />
+								</h:commandLink>
+							</f:facet>
+							<p:column selectionMode="multiple" width="40" class="text-center"  exportable="false"/>
+							<p:column headerText="STT" class="text-center" width="50">
+								<h:outputText value="#{index+1}" />
+							</p:column>
+							
+							<p:column headerText="#{language.full_name}" class="text-left"
+								width="200">
+								<h:outputText value="#{item.consumerName}" />
+							</p:column>
+							<p:column headerText="#{language.gender}" class="text-center"
+								width="100">
+								<h:outputText value="#{item.gender == 0?'Nữ':'Nam'}" />
+							</p:column>
+							<p:column headerText="#{language.phone_number}" class="text-left"
+								width="150">
+								<h:outputText value="#{item.phone}" />
+							</p:column>
+							<p:column headerText="#{language.product_code}" class="text-left"
+								width="150">							
+								<h:outputText value="#{item.code}" />
+							</p:column>
+							<p:column headerText="#{language.product_name}" class="text-left"
+								width="200">
+								<h:outputText value="#{item.name}" />
+							</p:column>
+							<p:column headerText="#{language.purchase_date}" class="text-left" 
+								width="100">
+								<h:outputText value="#{item.purchaseDate}" >
+									<f:convertDateTime pattern="dd/MM/yyyy" locale="vi"></f:convertDateTime>
+								</h:outputText>
+							</p:column>
+							<p:column headerText="#{language.warranty_time}" class="text-left"
+								width="100">
+								<h:outputText value="#{item.month}" />
+							</p:column>
+							<p:column headerText="#{language.birthday}" class="text-center" width="100">
+								<h:outputText value="#{item.birthday}">
+									<f:convertNumber  locale="vi"></f:convertNumber>
+								</h:outputText>
+							</p:column>
+							<p:column headerText="#{language.address}" class="text-left" 
+								width="200">
+								<h:outputText value="#{item.address}" />
+							</p:column>
+							<p:column headerText="Lần CS" class="text-center"
+								width="100">
+								<h:outputText value="#{item.caredNo}" />
+							</p:column>
+
+						</p:dataTable>
+						<p:confirmDialog global="true">
+							<div class="centered text-center">
+								<p:commandButton value="#{language.yes}" type="button"
+									styleClass="ui-confirmdialog-yes confirm-ui-button"
+									icon="ui-icon-check" />
+								<p:commandButton value="#{language.no}" type="button"
+									styleClass="ui-confirmdialog-no confirm-ui-button"
+									icon="ui-icon-close" />
+							</div>
+						</p:confirmDialog>
+						<p:dialog id="dlg" modal="true" position="center,center" closeOnEscape="true" header="Chỉ định nhân viên chăm sóc" resizable="false" widgetVar="assignDlg" width="500" >
+                    	
+	                    	<p:outputPanel id="assignData">
+						        <p:messages id="message2" closable="true" autoUpdate="true" class="col-lg-12"/>            	
+								<p:outputPanel class="col-lg-12">					           		
+							            <div class="form-group ">
+											<label class="control-label">Nhân viên*</label>
+											<p:selectOneMenu value="#{historyReportController.userId}"
+												styleClass=" combobox-control" required="true" requiredMessage="Nhân viên #{language.is_required}">
+												<f:selectItem itemLabel="#{language.select}" itemValue="#{null}"></f:selectItem>
+												<f:selectItems var="item" value="#{historyReportController.users}"  itemLabel="#{item.fullName}" itemValue="#{item.id}"></f:selectItems>
+												
+											</p:selectOneMenu>
+					
+										</div>
+										<div class="form-group">
+					                		<label class="control-label">Chăm sóc</label> 
+					                		<p:selectOneRadio  required="true" requiredMessage="Chăm sóc #{language.is_required}" value="#{historyReportController.careType}" styleClass="table-radio">
+									            <f:selectItem itemLabel="CS1" itemValue="1" />
+									            <f:selectItem itemLabel="CS2" itemValue="2" />
+									            <f:selectItem itemLabel="CS3" itemValue="3" />
+									            <f:selectItem itemLabel="KHÁC" itemValue="4" />
+<!-- 									            <p:ajax event="change" update="titleId" process="@this"></p:ajax> -->
+									        </p:selectOneRadio>
+					                		</div>
+								</p:outputPanel>		
+								 
+							    <div class="col-lg-12">
+						       		<div class="row-fluid text-center">
+						                <p:commandLink value="#{language.update}" rendered="#{historyReportController.selectedList.size()>0}"  actionListener="#{historyReportController.assignTask()}" ajax="true" process=":data_form:assignData" update=":data_form:assignData :data_form:history" styleClass="btn btn-primary btn-large hidden-print" style="color: white"  />
+						                <p:spacer height="10" width="10"/>
+						                <p:commandLink value="Đóng" styleClass="btn btn-primary btn-large hidden-print" style="color: white" process="@this" onclick="PF('assignDlg').hide()"/>
+						                                                        
+						            </div>
+						       	</div>
+						       	
+						       
+						 </p:outputPanel>
+                   </p:dialog>
+					</h:form>
+				</div>
+			</div>
+		</div>
+
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<ui:composition 
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:c="http://java.sun.com/jsp/jstl/core" >
+    <f:view locale="vi_VN">
+        <h:head>
+            <meta charset="UTF-8" />
+            <title>#{language.app_title}</title> 
+            <link rel="shortcut icon" href="resources/images/logo.png" type="image/x-icon"/>
+            <h:outputStylesheet name="css/vtv-admin.css" />
+            <f:facet name="middle">
+                <h:outputStylesheet name="bootstrap/css/bootstrap.css" />
+                <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js" />
+            </f:facet>
+
+            <f:facet name="last">
+                <h:outputStylesheet name="css/font-awesome.css" />
+            </f:facet>
+            <style type="text/css">
+                .modal-footer {   border-top: 0px; }
+                .btn-success {
+                    color: #fff;
+                    background-color: #337ab7;
+                    border-color: #337ab7;
+                    text-shadow:none;
+                    font-weight: bold;
+                }
+                .btn-success:hover,
+                .btn-success:focus,
+                .btn-success.focus,
+                .btn-success:active,
+                .btn-success.active,
+                .open > .dropdown-toggle.btn-success {
+                    color: #fff;
+                    background-color: #e74a3b;
+                    border-color: #e74a3b;
+                    text-shadow:none;
+                    font-weight: bold;
+                    border: none;
+                }
+                .panel-body {
+                    width: 390px;
+                    padding: 0 35px 35px 35px;
+                    margin-top: 30%;
+                    background: rgb(0 0 0 / 15%);
+                    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+                    border-radius: 5px;
+                }
+            </style>
+        </h:head>
+
+        <h:body>
+            <div class="body" style="background: url('resources/images/login-background.jpg') center / cover no-repeat; height: 100vh">
+
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-4 col-md-offset-4">
+                            <div class="panel-body">
+                                <div class="text-center" style="padding: 50px 0 25px 0;">
+                                    <img src="resources/images/logo.png" style="height:120px" />
+
+                                </div>
+                                <div class="text-center" style="padding: 10px 0">
+                                    <h4><b style="color: #fff">Đăng nhập hệ thống</b></h4>
+                                </div>
+                                <h:form id="form" role="form"> 
+                                    <fieldset>
+                                        <p:messages id="message" closable="true" autoUpdate="true" class="col-lg-12"/>
+                                        <div class="form-group">
+                                            <p:inputText id="username" value="#{loginBean.username}" class="form-control" size="20" alt="#{language.username}" title="#{language.username}"
+                                                         required="true" placeholder="#{language.username}" requiredMessage="#{language.username} #{language.is_required}" maxlength="255"/>
+                                            <!--<p:message  for="username"/>-->
+                                        </div>
+                                        <div class="form-group">
+                                            <p:password id="password" class="form-control" placeholder="#{language.password}" value="#{loginBean.password}" size="20" alt="#{language.password}" title="#{language.password}"
+                                                        required="true" requiredMessage="#{language.password} #{language.is_required}" maxlength="255"/>
+                                            <!--<p:message  for="password"/>-->
+                                        </div>
+                                        <!-- Change this to a button or input when using this as a form -->
+                                        <p:commandButton value="#{language.sign_in}"  title="#{language.sign_in}" alt="#{language.sign_in}" class="btn btn-lg btn-success btn-block"
+                                                         actionListener="#{loginBean.login()}" process="@this :form" update=":form"/>
+                                    </fieldset>
+                                </h:form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p:ajaxStatus style="width:64px;height:64px;position:fixed;right:5px;bottom:5px;display:block" >
+                <f:facet name="start">
+                    <p:graphicImage value="/resources/images/loading.gif" />  
+                </f:facet> 
+
+                <f:facet name="complete">
+                    <h:outputText value="" /> 
+                </f:facet>
+            </p:ajaxStatus>
+        </h:body>
+    </f:view>
+</ui:composition>
+
+

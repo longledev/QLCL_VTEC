@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html" xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui" xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+
+    <c:set var="bean" value="#{bean}" />    
+    <p:outputPanel id="notifyData">
+        <p:messages id="message2" closable="true" autoUpdate="true" class="col-lg-12"/>            	
+		<p:outputPanel class="col-lg-6">
+           		<div class="form-group ">
+                    <label class="control-label">Nội dung thông báo qua tin nhắn SMS</label> 
+                    <p:inputTextarea id="smsContent" value="#{bean.notify.smsContent}" rows="4" autoResize="false" styleClass="required form-control" maxlength="160" readonly="#{bean.notify.sent}" />
+                    <p:watermark value="Nhập nội dung không có dấu và không quá 160 ký tự" for="smsContent"></p:watermark>
+                </div>
+	            <div class="form-group">
+					<label class="control-label">Ngày gửi thông báo *</label>
+					<p:calendar id="notifyDate" value="#{bean.notify.notifyDate}"
+						navigator="true" size="16" styleClass="calendar-control"
+						locale="vi" required="true" requiredMessage="Ngày gửi thông báo bắt buộc nhập" disabled="#{bean.notify.sent}" />					
+				</div>
+		</p:outputPanel>		
+		<p:outputPanel  class="col-lg-6">		
+	    		<div class="form-group ">
+	             <label class="control-label">Nội dung thông báo qua email</label> 
+	             <p:editor value="#{bean.notify.mailContent}" disabled="#{bean.notify.sent}" height="170" controls="bold italic underline strikethrough subscript superscript font font size color highlight" ></p:editor>
+	             
+	         </div>
+		</p:outputPanel>  
+	               
+	    <div class="col-lg-12">
+       		<div class="row-fluid text-center">
+                <p:commandLink value="#{language.add}" rendered="#{bean.notify.id == null}"  actionListener="#{bean.addNotify()}" ajax="true" process=":input_form:notifyData" update=":input_form:notifyData" styleClass="btn btn-primary btn-large hidden-print" style="color: white" disabled="#{bean.notify.sent}" />
+                <p:commandLink value="#{language.update}" rendered="#{bean.notify.id != null}"  actionListener="#{bean.addNotify()}" ajax="true" process=":input_form:notifyData" update=":input_form:notifyData " styleClass="btn btn-primary btn-large hidden-print" style="color: white" disabled="#{bean.notify.sent}" />
+                <p:spacer height="10" width="10"/>
+                <p:commandLink value="#{language.cancel}" actionListener="#{bean.resetNotify()}"  process="@this" update=":input_form:notifyData" styleClass="btn btn-primary btn-large hidden-print" style="color: white" />
+                                                        
+            </div>
+       	</div>
+       	<p:scrollPanel mode="native" style="width:100%;height:300px" id="dtData" styleClass="pgDTable">
+       		<p:dataTable var="item" value="#{bean.notifies}" reflow="true"  emptyMessage="Không có dữ liệu" rowIndexVar="index"
+                      tableStyleClass="ui-custom-header" selection="#{bean.notifySelectedList}" rowKey="#{item.id}" rows="5" paginator="true" id="list" styleClass="content-panelgrid" paginatorPosition="both"
+                      paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}">                        
+             
+               <!--<p:column selectionMode="multiple" width="5%" class="text-center" exportable="false"/>-->
+               <p:column headerText="STT"  class="text-center" width="5%">
+                   <h:outputText value="#{index+1}" />
+               </p:column>
+               <p:column headerText="Ngày" width="15%">
+                   <h:outputText value="#{item.notifyDate}" >
+                   	<f:convertDateTime pattern="dd/MM/yyyy" timeZone="GMT+7"/>
+                   </h:outputText>
+               </p:column>
+
+               <p:column headerText="Nôi dung SMS" width="25%">
+                   <h:outputText value="#{item.smsContent}" />
+               </p:column>
+               <p:column headerText="Nội dung mail">		                        	
+                   <h:outputText value="#{item.mailContent}" escape="false" />
+               </p:column>
+               <p:column headerText="Đã gửi" width="10%">		                        	
+                   <h:outputText value="#{item.sent? 'X':''}"/>
+               </p:column>
+               <p:column headerText="Thao tác" class="text-center" exportable="false" width="15%"> 
+                   <p:commandLink  action="#{bean.removeNotifySelected()}" disabled="#{item.sent}" process="@this" title="Xóa"  styleClass="fa fa-remove" update=":input_form:notifyData">
+                       <f:setPropertyActionListener value="#{item}" 
+                                                    target="#{bean.notifySelected}"/>
+                       <p:confirm header="Xóa dữ liệu"  message="Bạn muốn xóa dữ liệu"  icon="ui-icon-alert" />
+                   </p:commandLink>
+                   |
+                   <p:commandLink  action="#{bean.viewNotify()}" process="@this" title="Xem"  styleClass="fa fa-eye" update=":input_form:notifyData">
+                       <f:setPropertyActionListener value="#{item}" 
+                                                    target="#{bean.notifySelected}"/>                               
+                   </p:commandLink>
+                   
+               </p:column>
+         </p:dataTable>
+       </p:scrollPanel>
+       <div class="col-lg-12">
+       		<div class="row-fluid text-center">
+       			<br/>
+                <p:commandLink value="Đóng" styleClass="btn btn-primary btn-large hidden-print" style="color: white" process="@this" onclick="PF('notifiesDlg').hide()"/>
+                
+                                                        
+            </div>
+       	</div>
+ </p:outputPanel>
+
+</ui:composition>

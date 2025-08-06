@@ -1,0 +1,208 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+    <ui:composition>
+        <c:set var="page" value="#{view.viewId}"></c:set>
+        <div id="sidebar-horizontal" class="sidebar-horizontal">
+            <ul class="layout-menu">
+                 <li id="job">
+                    <a  href="job.xhtml">
+                        <i class="fa fa-check-square"></i>
+                        <span>Quản lý công việc</span>
+                    </a>
+                </li>
+                <c:set var="catePages" value="/category.xhtml /customer.xhtml /product_code.xhtml /factory.xhtml /defect_catalog.xhtml /zone.xhtml /sewing_line.xhtml /checking.xhtml"></c:set>
+                <li id="cate" class="sub-menu #{catePages.indexOf(page)!= -1?'active open':''}"> 
+                    <a href="javascript:;" class="">
+                        <i class="fa fa-bookmark"></i>
+                        <span>Quản lý danh mục</span>
+                        <span class="arrow #{catePages.indexOf(page)!= -1?'open':''}"></span>
+                    </a>
+                    <ul class="sub">
+                        <li id="factory">
+                            <a href="factory.xhtml">
+                                <span>Đơn vị</span>
+                            </a>
+                        </li>
+                        <li id="category">
+                            <a href="category.xhtml">
+                                <span>Chủng loại</span>
+                            </a>
+                        </li>
+                        <li id="customer">
+                            <a href="customer.xhtml">
+                                <span>Khách hàng</span>
+                            </a>
+                        </li>
+                        <li id="product_code">
+                            <a href="product_code.xhtml">
+                                <span>Mã hàng</span>
+                            </a>
+                        </li>
+                        <li id="defect_catalog">
+                            <a href="defect_catalog.xhtml">
+                                <span>Lỗi</span>
+                            </a>
+                        </li>
+                        <li id="zone">
+                            <a href="zone.xhtml">
+                                <span>Khu vực</span>
+                            </a>
+                        </li>
+                        <li id="sewing_line">
+                            <a href="sewing_line.xhtml">
+                                <span>Chuyền</span>
+                            </a>
+                        </li>
+                        <li id="checking">
+                            <a href="checking.xhtml">
+                                <span>Hoạt động kiểm tra</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                
+                <li id="user">
+                    <a  href="user_list.xhtml">
+                        <i class="fa fa-user"></i>
+                        <span>Quản lý người dùng</span>
+                    </a>
+                </li>
+                <li id="test">
+                    <a  href="web.xhtml">
+                        <i class="fa fa-apple"></i>
+                        <span>Yêu cầu dịch vụ</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!--        <div class="sidebar" role="navigation">
+                        <div class="sidebar-nav navbar-collapse">
+                            <ul class="nav navbar-nav side-nav" id="side-menu">
+                            <li id="home">
+                                <a href="index.xhtml"><i class="fa fa-fw fa-home"></i>  Tổng quan</a>
+                            </li>
+                             <li id="todo"> 
+                                 <a href="todo_list.xhtml"><i class="fa fa-fw fa-calendar"></i> Lịch làm việc</a> 
+                             </li> 
+                             <li id="category"> 
+                                 <a href="category_list.xhtml"><i class="fa fa-fw fa-sitemap"></i> Danh mục sản phẩm</a> 
+                             </li> 
+                                                <li id="catelog_group">
+                                <a href="javascript:;" data-toggle="collapse" data-target="#catelog"><i class="fa fa-fw fa-sitemap"></i>Quản lý danh mục<i class="fa fa-fw fa-caret-down"></i></a>
+                                <ul id="catelog" class="collapse nav nav-second-level">
+                                        <li> 
+                                                <a id="content_type" href="content_type_list.xhtml"><i class="fa fa-fw fa-list"></i> #{language.content_type}</a>
+                                        </li>
+                                        <li> 
+                                                <a id="call_result" href="call_result_list.xhtml"><i class="fa fa-fw fa-list"></i> #{language.call_result}</a>
+                                        </li>
+                                        <li> 
+                                                <a id="error_list" href="error_list.xhtml"><i class="fa fa-fw fa-list"></i> Danh mục lỗi</a>
+                                        </li>
+                                </ul>
+                            </li>
+                             <li id="error"> 
+                                 <a href="error_list.xhtml"><i class="fa fa-fw fa-list"></i> Danh mục lỗi</a> 
+                             </li> 
+                                <li id="consumer">
+                                <a href="consumer_list.xhtml"><i class="fa fa-fw fa-group"></i> Danh sách khách hàng</a>
+                            </li>
+                            
+                             <li id="contact"> 
+                                 <a href="contact_list.xhtml"><i class="fa fa-fw fa-book"></i> Danh sách contact</a> 
+                             </li> 
+                             <c:if test="#{userSession.user.type == 3 or userSession.admin}"> 
+                             <li id="order"> 
+                                 <a href="order_list.xhtml"><i class="fa fa-files-o fa-fw"></i> Danh sách đơn hàng</a> 
+                             </li> 
+                             </c:if> 
+                                                <li id="warranty_list">
+                                <a href="warranty_list.xhtml"><i class="fa fa-fw fa-search"></i> Tra cứu bảo hành</a>
+                            </li>
+                            <li id="receipt_list">
+                                <a href="receipt_list.xhtml"><i class="fa fa-fw fa-table"></i> Danh sách tiếp nhận</a>
+                            </li>
+                            <c:if test="#{userSession.admin}">
+                            
+                            <li id="remind_list">
+                                <a href="remind_list.xhtml"><i class="fa fa-fw fa-calendar"></i> Danh sách nhắc nhở</a>
+                            </li>
+                            </c:if>
+                             <c:if test="#{!userSession.admin}"> 
+                            <li id="care_list">
+                                <a href="care_list.xhtml"><i class="fa fa-fw fa-headphones"></i> Danh sách phân công</a>
+                            </li>
+                             </c:if> 
+                            <li id="care_report">
+                                <a href="care_report.xhtml"><i class="fa fa-fw fa-edit"></i> Lịch sử CSKH</a>
+                            </li>
+                             <li id="rr"> 
+                                 <a href="index.xhtml"><i class="fa fa-fw fa-edit"></i>  Yêu cầu thăng bậc</a> 
+                             </li> 
+                             <li id="cskh"> 
+                                 <a href="index.xhtml"><i class="fa fa-fw fa-phone"></i>  Chăm sóc khách hàng</a> 
+                             </li> 
+                                                <c:if test="#{userSession.admin}">
+                            <li id="approve">
+                                <a href="approve.xhtml"><i class="fa fa-fw fa-check"></i>  Yêu cầu duyệt cấp bậc</a>
+                            </li> 
+                            <li id="report_group">
+                                <a href="javascript:;" data-toggle="collapse" data-target="#report"><i class="fa fa-fw fa-bar-chart"></i>#{language.report}<i class="fa fa-fw fa-caret-down"></i></a>
+                                <ul id="report" class="collapse nav nav-second-level">
+                                        <li> 
+                                                <a href="assign_report.xhtml"><i class="fa fa-fw fa-bar-chart"></i> #{language.report} kết quả phân công</a>
+                                        </li>
+                                        <li> 
+                                                <a href="revenue_report.xhtml"><i class="fa fa-fw fa-bar-chart"></i> #{language.report} doanh thu dịch vụ</a>
+                                        </li>
+                                        <li> 
+                                                <a href="error_report.xhtml"><i class="fa fa-fw fa-bar-chart"></i> #{language.report} dịch vụ theo lỗi</a>
+                                        </li>
+                                        <li> 
+                                                <a href="times_report.xhtml"><i class="fa fa-fw fa-bar-chart"></i> #{language.report} thời gian xử lý</a>
+                                        </li>
+                                        <li> 
+                                                <a href="record_report.xhtml"><i class="fa fa-fw fa-bar-chart"></i> #{language.report} lịch sử cuộc gọi</a>
+                                        </li>
+                                        <li> 
+                                                <a href="call_report.xhtml"><i class="fa fa-fw fa-bar-chart"></i> #{language.report} lịch sử ghi nhận cuộc gọi</a>
+                                        </li>
+                                </ul>
+                            </li>
+                            <li id="system_group">
+                                <a href="javascript:;" data-toggle="collapse" data-target="#system"><i class="fa fa-fw fa-cogs"></i>#{language.system}<i class="fa fa-fw fa-caret-down"></i></a>
+                                <ul id="system" class="collapse nav nav-second-level">
+                                        <li id="user_page"> 
+                                                <a href="user_list.xhtml"><i class="fa fa-fw fa-user"></i> #{language.user}</a>
+                                        </li>
+                                        <li> 
+                                                <a href="group.xhtml"><i class="fa fa-fw fa-group"></i> #{language.group}</a> 
+                                        </li> 
+                                     <li> 
+                                         <a href="group_config.xhtml"> <i class="fa fa-fw fa-bolt"></i>#{language.permission}</a> 
+                                     </li> 
+                                    
+                                     <li> 
+                                         <a href="eula.xhtml"> <i class="fa fa-fw fa-legal"></i>#{language.eula}</a> 
+                                     </li> 
+                                     <li> 
+                                         <a href="help.xhtml"> <i class="fa fa-fw fa-question-circle"></i>#{language.help}</a> 
+                                     </li> 
+                                    <li>
+                                        <a href="setting.xhtml"><i class="fa fa-fw fa-cog"></i> #{language.configuration}</a>
+                                    </li>
+                                    <li id="toolgroup">
+                                        <a href="tool.xhtml"><i class="fa fa-fw fa-wrench"></i> #{language.tool}</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            </c:if>
+                            
+                        </ul>
+                        </div>
+                         /.sidebar-collapse 
+                    </div>-->
+    </ui:composition>
+</html>

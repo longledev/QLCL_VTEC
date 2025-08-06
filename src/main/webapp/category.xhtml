@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/main.xhtml">
+    <ui:define name="title">
+        <title>Danh sách chủng loại</title>
+    </ui:define>
+    <ui:define name="script">
+        <script>
+            $(document).ready(function () {
+                $('#category').addClass('active');
+            });
+        </script>
+    </ui:define>
+    <ui:define name="content">
+        <div class="row">
+            <h:form id="search_form">
+                <div class="col-lg-12">
+                    <ol class="breadcrumb">
+                        <li class="active"><i class="fa fa-sitemap"></i>
+                            Danh sách chủng loại</li>
+
+                        <p:commandLink value=" Import" onclick="PF('import_dialog').show()"
+                                       class="accordion-toggle pull-right fa fa-file-excel-o btn btn-success btn-breadcrumb btn-small hidden-print">
+                        </p:commandLink>
+                        <p:commandLink actionListener="#{categoryController.initNew()}" value=" #{language.add}" update=":info_form:info_panel" 
+                                       oncomplete="PF('info_dialog').show()"
+                                       class="accordion-toggle pull-right fa fa-plus btn btn-success btn-breadcrumb btn-small hidden-print">
+                        </p:commandLink>
+                    </ol>
+                </div>
+                <div class="col-lg-12">
+                    <div id="collapse1"
+                         class="panel-collapse collapse in row search-adv">
+                        <p:outputPanel id="search_panel">
+
+                            <div class="col-lg-3"></div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label class="control-label">Mã chủng loại</label>
+                                    <p:inputText value="#{categoryController.searchCode}" styleClass=" form-control" />
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label class="control-label">Tên chủng loại</label>
+                                    <p:inputText value="#{categoryController.searchName}" styleClass=" form-control" />
+                                </div>
+                            </div>
+                            <div class="col-lg-3"></div>
+                            
+                            <div class="col-lg-12">
+                                <div class="row-fluid text-center">
+                                    <p:commandLink value="#{language.search}" actionListener="#{categoryController.searchAd()}"
+                                                   ajax="true" process=":search_form" update=":data_form"
+                                                   styleClass="btn btn-primary btn-large hidden-print" />
+                                    <p:spacer height="10" width="10" />
+                                    <p:commandLink value="#{language.reset}" actionListener="#{categoryController.resetSearchForm()}"
+                                                   ajax="true" process="@this" update=":search_form:search_panel"
+                                                   styleClass="btn btn-primary btn-large hidden-print" />
+                                </div>
+                            </div>
+                        </p:outputPanel>
+                    </div>
+                    <div class="row">
+                        <p:outputPanel class="col-lg-8">
+                            <h:panelGroup id="btnMultipleDelete">
+                                <p:spacer height="10" width="10" />
+                                <p:commandLink value="#{language.delete}" actionListener="#{categoryController.removeSelectedItem()}"
+                                               process="@this :data_form" update=":data_form" styleClass="fa fa-remove btn btn-danger btn-small hidden-print"
+                                               rendered="#{categoryController.selectedList.size() > 1}" title="#{language.delete}">
+                                    <p:confirm header="#{language.confirm_delete_title}" message="#{language.confirm_delete_content}" 
+                                               icon="ui-icon-alert" />
+                                </p:commandLink>
+                            </h:panelGroup>
+                        </p:outputPanel>
+                        <p:outputPanel class="col-lg-4">
+                        </p:outputPanel>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="table-responsive">
+                    <h:form id="data_form">
+                        <p:growl id="delete_message"/>
+                        <p:outputPanel id="data_panel">
+                            <p:dataTable var="item" value="#{categoryController.model}" rowSelectMode="checkbox"
+                                         reflow="true" emptyMessage="#{language.no_record_found}"
+                                         rowIndexVar="index" tableStyleClass="table ui-custom-header" resizableColumns="true"
+                                         selection="#{categoryController.selectedList}"
+                                         rowKey="#{item.id}" rows="50" paginator="true" id="categoryList"
+                                         styleClass="content-panelgrid" paginatorPosition="bottom"
+                                         paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {CurrentPageReport}">
+                                <p:ajax event="toggleSelect" process="@this" update=":search_form:btnMultipleDelete" />
+                                <p:ajax event="rowSelectCheckbox" process="@this" update=":search_form:btnMultipleDelete" />
+                                <p:ajax event="rowUnselectCheckbox" process="@this" update=":search_form:btnMultipleDelete" />
+                                <p:ajax event="rowSelect" process="@this" />
+                                <p:ajax event="rowUnselect" process="@this" />
+
+                                <p:column selectionMode="multiple" width="5%" class="text-center" exportable="false" />
+
+                                <p:column headerText="#{language.index}" class="text-center" width="5%">
+                                    <h:outputText value="#{index+1}" />
+                                </p:column>
+                                <p:column headerText="Mã chủng loại" class="text-left" width="15%">
+                                    <h:outputText value="#{item.code}" />
+                                </p:column>
+                                <p:column headerText="Tên chủng loại" class="text-left" width="20%">
+                                    <h:outputText value="#{item.name}" />
+                                </p:column>
+                                <p:column headerText="Hiển thị" class="text-center" width="5%">
+                                    <h:outputText value="#{item.position}" />
+                                </p:column>
+                                <p:column headerText="#{language.action}" width="15%" class="text-center" exportable="false">
+                                    <p:commandLink actionListener="#{categoryController.view(item)}"  process="@this" 
+                                                   update=":info_form:info_panel" oncomplete="PF('info_dialog').show()"
+                                                   styleClass="fa fa-eye btn-breadcrumb btn btn-primary" title="#{language.edit}">
+                                        <f:setPropertyActionListener target="#{categoryController.selected}" value="#{item}"/>
+                                    </p:commandLink>
+                                    <p:spacer height="10" width="10" />
+                                    <p:commandLink action="#{categoryController.removeItem()}" title="#{language.delete}"
+                                                   process="@this" styleClass="fa fa-remove btn-breadcrumb btn btn-danger" update=":data_form">
+                                        <f:setPropertyActionListener value="#{item}" target="#{categoryController.selected}" />
+                                        <p:confirm header="#{language['confirm_delete_title']}"
+                                                   message="#{language['confirm_delete_content']}"
+                                                   icon="ui-icon-alert" />
+                                    </p:commandLink>
+                                </p:column>
+                            </p:dataTable>
+                        </p:outputPanel>
+                        <p:confirmDialog global="true">
+                            <div class="centered text-center">
+                                <p:commandButton value="#{language.yes}" type="button"
+                                                 styleClass="ui-confirmdialog-yes confirm-ui-button"
+                                                 icon="ui-icon-check" />
+                                <p:commandButton value="#{language.no}" type="button"
+                                                 styleClass="ui-confirmdialog-no confirm-ui-button"
+                                                 icon="ui-icon-close" />
+                            </div>
+                        </p:confirmDialog>
+                    </h:form>
+                    <h:form id="info_form">
+                        <p:dialog id="info_dialog" header="Thông tin chi tiết" class="modal-dialog" width="500" position="center,center" widgetVar="info_dialog"  closeOnEscape="true"  modal="true"  showEffect="fade" hideEffect="fade" resizable="false">
+                            <p:outputPanel id="info_panel" styleClass="modal-content">
+                                <p:messages id="info_message" closable="true" class="col-lg-12">
+                                    <p:autoUpdate/>
+                                </p:messages>
+                                <div class="col-lg-12 billing-form">
+                                    <div class="space10"></div>
+                                    <div class="form-group">
+                                        <label class="control-label">Mã chủng loại</label>
+                                        <p:inputText value="#{categoryController.selected.code}" readonly="#{not empty categoryController.selected.id}" styleClass="form-control" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label">Tên chủng loại</label>
+                                        <p:inputText value="#{categoryController.selected.name}" styleClass="form-control" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label">Thứ tự hiển thị</label>
+                                        <p:inputText value="#{categoryController.selected.position}" onchange="$(this).val($(this).val().replace(/[^0-9]/g, ''));" onkeyup="$(this).val($(this).val().replace(/[^0-9]/g, ''));" size="10" styleClass="form-control" />
+                                    </div>
+                                </div>
+                                <div class="modal-footer" >
+                                    <p:commandButton immediate="true" value="#{language.cancel}"  process="@this" class="btn-danger"  title="Đóng" alt="Đóng" oncomplete="PF('info_dialog').hide();">
+                                    </p:commandButton>
+                                    <p:commandButton value="#{language.add}"  rendered="#{!categoryController.edit}" ajax="true" process="@this, info_panel" update=":data_form:data_panel, info_panel" class="btn-primary"  actionListener="#{categoryController.addSelected()}"    title="#{language.add}" alt="#{language.add}"/>
+                                    <p:commandButton value="#{language.update}"  rendered="#{categoryController.edit}" ajax="true" process="@this, info_panel" update=":data_form:data_panel, info_message" class="btn-primary"  actionListener="#{categoryController.updateSelected()}"   title="#{language.update}" alt="#{language.update}"/>
+                                </div>
+                            </p:outputPanel>
+                        </p:dialog>
+                    </h:form>
+                    <h:form id="import_form" enctype="multipart/form-data">
+                        <p:dialog header="Import excel" width="600" transient="true" widgetVar="import_dialog" modal="true" showEffect="fade" hideEffect="fade" resizable="false">
+                            <p:messages id="import_messages" closable="true" escape="false">
+                                <p:autoUpdate/>
+                            </p:messages>
+                            <p:outputPanel id="import_panel">
+                                <div class="row-fluid">
+                                    <div class="control-group ">
+                                        <p:fileUpload fileUploadListener="#{categoryController.importExcel}" mode="advanced" dragDropSupport="false"  
+                                                      process="@this" update="@this import_messages,:data_form:data_panel" sizeLimit="9000000" label="#{language.select}" 
+                                                      uploadLabel="Import" cancelLabel="#{language.cancel}" fileLimitMessage="#{language.file_maximum_message}" invalidFileMessage="#{language.file_format_invalid}" invalidSizeMessage="#{language.file_size_message}"  fileLimit="1" allowTypes="/(\.|\/)(xls|xlsx)$/" >
+                                        </p:fileUpload>
+                                    </div>
+                                </div>
+                                <p:spacer height="25"/>
+                                <div align="center">
+                                    <h:panelGroup >
+                                        <p:commandButton immediate="true" value="#{language.cancel}"  process="@this"  title="#{language.cancel}" alt="#{language.cancel}" oncomplete="PF('import_dialog').hide();">
+                                        </p:commandButton>
+                                    </h:panelGroup>
+                                </div>
+                                <p:spacer height="25"/>
+                            </p:outputPanel>
+
+                        </p:dialog>
+                    </h:form>
+                </div>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

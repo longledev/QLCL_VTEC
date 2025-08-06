@@ -1,0 +1,26 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html" xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui" template="/templates/loginLayout.xhtml">
+
+	<ui:define name="mainContent">
+		
+		<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="error-template">
+                <h1>
+                    Oops!</h1>
+                <h2>
+                    Expired</h2>
+                <div class="error-details">
+                    Sorry, an error has occured, Requested page expired!
+                </div>
+                <div class="error-actions">
+                    <a href="http://localhost:8080/VTV/index.xhtml" class="btn btn-primary btn-lg"><span class="glyphicon glyphicon-home"></span>
+                        Take Me Home </a><a href="http://localhost:8080/VTV/index.xhtml" class="btn btn-default btn-lg"><span class="glyphicon glyphicon-envelope"></span> Contact Support </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+	</ui:define>
+</ui:composition>

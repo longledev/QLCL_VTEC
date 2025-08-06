@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html" xmlns:f="http://java.sun.com/jsf/core"  
+                xmlns:ui="http://java.sun.com/jsf/facelets" xmlns:p="http://primefaces.org/ui" template="/templates/main.xhtml">
+    <ui:define name="title">
+        <title>#{language.user_list}</title>
+    </ui:define>
+    <ui:define name="script">
+        <script>
+            $(document).ready(function () {
+                $('#user').addClass('active');
+            });
+        </script>
+    </ui:define>
+    <ui:define name="content">
+        <div class="row">
+            <h:form id="search_form">
+                <div class="col-lg-12">
+                    <ol class="breadcrumb"> 
+                        <li class="active">
+                            <i class="fa fa-user"></i> #{language.user_list} 
+                        </li>
+
+                        <a class="accordion-toggle pull-right" href="user.xhtml">
+                            <span class="collapse-icon fa fa-plus"></span>
+                            #{language.add}</a>
+                    </ol>
+                </div>
+                <div class="col-lg-12">
+                    <div id="collapse1" class="panel-collapse collapse in row search-adv">
+                        <p:outputPanel id="search_adv">
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label class="control-label">#{language.username}</label>
+                                    <p:inputText  value="#{userListController.searchUsername}" size="16" styleClass=" form-control"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label class="control-label">#{language.full_name}</label>
+                                    <p:inputText  value="#{userListController.searchName}" size="16" styleClass=" form-control"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group ">
+                                    <label class="control-label">#{language.email}</label>
+                                    <p:inputText  value="#{userListController.searchEmail}" size="16" styleClass=" form-control"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group">
+                                    <label  class="control-label">#{language.gender}</label>
+                                    <p:selectOneMenu  value="#{userListController.searchGender}" 
+                                                      styleClass=" combobox-control">
+                                        <f:selectItem itemLabel="#{language.select}" itemValue="#{-1}"></f:selectItem>
+                                        <f:selectItem  itemLabel="Nam" itemValue="#{1}" />
+                                        <f:selectItem  itemLabel="Nữ" itemValue="#{0}" />
+                                    </p:selectOneMenu> 
+
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="row-fluid text-center">
+                                    <p:commandLink value="#{language.search}" actionListener="#{userListController.searchAd()}"  ajax="true" process=":search_form" update=":data_form" styleClass="btn btn-primary btn-large hidden-print" />
+                                    <p:spacer height="10" width="10"/>
+                                    <p:commandLink value="#{language.reset}" actionListener="#{userListController.resetSearchForm()}"  ajax="true" process="@this" update=":search_form:search_adv" styleClass="btn btn-primary btn-large hidden-print" />
+                                </div>
+                            </div>
+
+                        </p:outputPanel>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <p:outputPanel class="col-lg-8" >
+                            <h:panelGroup id="btnMultipleDelete">
+
+                                <p:commandLink value="#{language.delete}" actionListener="#{userListController.removeSelectedUser()}" process="@this :data_form" update=":data_form " 
+                                               styleClass="fa fa-remove"  rendered="#{userListController.selectedList.size() > 1}"  title="#{language.delete}">
+                                    <p:confirm header="#{language.confirm_delete_title}" message="#{language.confirm_delete_content}" icon="ui-icon-alert" />
+                                </p:commandLink>
+                            </h:panelGroup>
+                        </p:outputPanel>
+                        <p:outputPanel class="col-lg-4" >
+
+                        </p:outputPanel>
+
+                    </div>
+
+
+                </div>
+            </h:form>    
+        </div>
+
+        <!-- /.row -->
+
+        <div class="row">
+            <!--                     <div class="col-lg-12 panel panel-default panel-search"> -->
+            <div class="col-lg-12">	
+                <div class="table-responsive">
+                    <h:form id="data_form">
+                        <p:dataTable var="item" value="#{userListController.model}" rowSelectMode="checkbox" reflow="true" emptyMessage="#{language.no_record_found}" rowIndexVar="index"
+                                     tableStyleClass="table ui-custom-header" resizableColumns="true"  selection="#{userListController.selectedList}" rowKey="#{item.id}" rows="50" paginator="true" id="userList" styleClass="content-panelgrid" paginatorPosition="bottom"
+                                     paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {CurrentPageReport}">  
+                            <p:ajax event="toggleSelect"  process="@this"  update=":search_form:btnMultipleDelete"/>
+                            <p:ajax event="rowSelectCheckbox" process="@this" update=":search_form:btnMultipleDelete"/>
+                            <p:ajax event="rowUnselectCheckbox" process="@this" update=":search_form:btnMultipleDelete"/>
+                            <p:ajax event="rowSelect" process="@this" listener="#{userListController.onRowSelect}" />
+                            <p:ajax event="rowUnselect" process="@this" listener="#{userListController.onRowUnselect}" />
+
+                            <p:column selectionMode="multiple" width="5%" class="text-center"  exportable="false"/>
+                            <p:column headerText="STT" class="text-center"  width="5%">
+                                <h:outputText value="#{index+1}" />
+                            </p:column>
+                            <p:column headerText="#{language.username}" class="text-left" width="20%">
+                                <h:outputText value="#{item.code}" />
+                            </p:column>
+
+                            <p:column headerText="#{language.full_name}" width="20%" class="text-left">
+                                <h:outputText value="#{item.fullName}" />
+                            </p:column>
+
+<!--                                     <p:column headerText="#{language.phone_number}" class="text-left" width="20%"> 
+                                        <h:outputText value="#{item.phone}" /> 
+                                    </p:column>-->
+                            <p:column headerText="Trạng thái" class="text-left" width="10%"> 
+                                <h:outputText rendered="#{item.locked}" style="color: red" value="Đã khoá" /> 
+                                <h:outputText rendered="#{!item.locked}" value="Mở" /> 
+                            </p:column>
+                            <p:column headerText="#{language.action}" width="10%" class="text-center" exportable="false"> 
+                                <p:commandLink    action="#{userListController.removeUser()}"  process="@this"  styleClass="fa fa-remove" update=":data_form ">
+                                    <f:setPropertyActionListener value="#{item}" 
+                                                                 target="#{userListController.deleteItem}"/>
+                                    <p:confirm header="#{language['confirm_delete_title']}"  message="#{language['confirm_delete_content']}"  icon="ui-icon-alert" />
+                                </p:commandLink>
+                                |
+                                <h:link   outcome="user"  styleClass="fa fa-eye">
+                                    <f:param name="userId" value="#{item.id}" />
+                                </h:link> 
+                            </p:column>
+                            <!--                                      <f:facet name="{Deletes}" > -->
+
+                            <!-- 							        </f:facet> -->
+                        </p:dataTable>
+                        <p:confirmDialog global="true" >
+                            <div class="centered text-center">
+                                <p:commandButton value="#{language.yes}" type="button" styleClass="ui-confirmdialog-yes confirm-ui-button" icon="ui-icon-check" />
+                                <p:commandButton value="#{language.no}" type="button" styleClass="ui-confirmdialog-no confirm-ui-button" icon="ui-icon-close" />
+                            </div>
+                        </p:confirmDialog>
+                    </h:form>
+                </div>   
+            </div>
+        </div>
+
+    </ui:define>
+</ui:composition>        

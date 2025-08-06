@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"  
+      xmlns:h="http://java.sun.com/jsf/html"    
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">  
+
+    <ui:composition template="/templates/main.xhtml">
+        <ui:define name="content">
+        	       
+            <div class="row">
+                    <div class="col-lg-12">
+                        <h1 class="page-header">
+                            #{language.gioi_han_truy_cap}
+                        </h1>
+                        <ol class="breadcrumb">
+                            <li class="active">
+                                <i class="fa fa-home"></i> Trang chủ
+                            </li>
+                            <li class="active">
+                                <i class="fa fa-warning"></i> #{language.gioi_han_truy_cap}
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+                <!-- /.row -->
+                
+                <div class="row">
+                	<h:form id="input_form">
+                	<p:messages id="message"  closable="true" autoUpdate="true" class="col-lg-12"/>
+                		
+                		<div class="col-lg-12">
+                    		<h2 class="page-header"><i class="fa fa-warning"></i> #{language.ban_khong_co_quyen_truy_cap_chuc_nang_nay}!</h2>
+                    	</div>
+                	<div class="col-lg-12">
+                		<div class="row-fluid text-center">
+                             </div>
+                	</div>
+                	</h:form>
+                </div>
+				
+                
+                
+        </ui:define>
+    </ui:composition>        
+
+</html>  

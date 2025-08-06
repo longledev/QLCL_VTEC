@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"  
+                xmlns:h="http://java.sun.com/jsf/html"  
+                xmlns:f="http://java.sun.com/jsf/core"  
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:c="http://java.sun.com/jsp/jstl/core"
+                xmlns:p="http://primefaces.org/ui" template="/templates/main.xhtml">
+    <ui:define name="script">
+        <script>
+            $(document).ready(function () {
+                $('#system_group').addClass('active');
+            });
+        </script>
+    </ui:define>
+    <ui:define name="content">
+
+        <div class="row">
+            <div class="col-lg-12">
+                <h1 class="page-header">
+                    #{userController.edit?language.user:language.add_user}
+                </h1>
+                <ol class="breadcrumb"> 
+                    <li class="active">
+                        <i class="fa fa-home"></i> #{language.home}
+                    </li>
+                    <li class="active">
+                        <i class="fa fa-user"></i> #{language.user}
+                    </li>
+                </ol>
+            </div>
+        </div>
+        <!-- /.row -->
+
+        <div class="row">
+            <h:form id="input_form">
+                <p:messages id="message" closable="true" autoUpdate="false" class="col-lg-12"/>
+                <div class="col-lg-6">
+                    <p:outputPanel styleClass="form-group " >
+                        <p:outputLabel  value="#{language.email}*" styleClass="control-label"/>
+
+                        <p:inputText id="email" tabindex="1" value="#{userController.selected.code}" readonly="#{userController.edit}" validatorMessage="#{language.email} #{language.is_invalid}"  requiredMessage="#{language.email} #{language.is_required}" required="true" size="16" styleClass="form-control" >
+                            <!--                                   <f:validateRegex for="code" pattern="^[a-zA-Z][a-zA-Z0-9\._\-]{0,22}?[a-zA-Z0-9]{0,2}"/> -->
+                            <f:validateRegex for="email" pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,4}$"/>
+                        </p:inputText>
+                    </p:outputPanel>
+                    <div class="form-group ">
+                        <label class="control-label">#{language.phone_number}*</label>
+                        <p:inputText id="phone" tabindex="3" value="#{userController.selected.phone}" requiredMessage="#{language.phone_number} #{language.is_required}" required="true" size="16" onkeyup="$(this).val($(this).val().replace(/[^0-9,]/g, ''));" styleClass=" form-control">
+                        </p:inputText>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">#{language.user}</label> 
+                        <p:selectOneRadio value="#{userController.selected.type}" tabindex="5" styleClass="form-control table-radio">
+                            <f:selectItem itemLabel="Admin" itemValue="0" />
+                            <f:selectItem itemLabel="CSKH" itemValue="1" />
+                            <f:selectItem itemLabel="Sale" itemValue="2" />
+                            <f:selectItem itemLabel="Support" itemValue="3" />
+                        </p:selectOneRadio>
+                    </div>
+                    <c:if test="#{!userController.edit}">
+                        <div class="form-group ">
+                            <label class="control-label">#{language.password}*</label>
+                            <p:password match="rePassword" required="true" tabindex="7" validatorMessage="#{language.password} #{language.does_not_match}" requiredMessage="#{language.password} #{language.is_required}" value="#{userController.selected.password}" size="16" styleClass=" form-control"/>
+                        </div>
+                    </c:if>
+                    <div class="form-group ">
+                        <label class="control-label">Số nội bộ (Extension)</label>
+                        <p:inputText  value="#{userController.selected.extension}" tabindex="9" requiredMessage="#{language.phone_number} #{language.is_required}" required="false" size="16" onkeyup="$(this).val($(this).val().replace(/[^0-9,]/g, ''));" styleClass=" form-control">
+                        </p:inputText>
+                    </div>
+                    <div class="form-group ">
+                        <label class="control-label" style="width: 20%">Khoá tài khoản</label>
+                        <p:selectBooleanCheckbox value="#{userController.selected.locked}" />
+                    </div>
+
+
+                    <!--                           <div class="form-group "> -->
+                    <!--                             <label class="control-label">#{language.admin}</label> -->
+                    <!--                             <p:selectBooleanCheckbox value="#{userController.selected.admin}"  styleClass="required form-control"/>  -->
+                    <!--                         </div> -->
+                </div>
+                <div class="col-lg-6">
+
+                    <div class="form-group ">
+                        <label class="control-label">#{language.full_name}*</label>
+                        <p:inputText value="#{userController.selected.fullName}" tabindex="2" requiredMessage="#{language.full_name} #{language.is_required}" required="true" size="16" styleClass="required form-control" />
+                    </div>
+
+                    <div class="form-group ">
+                        <label class="control-label">#{language.birthday}</label>
+                        <p:calendar value="#{userController.selected.birthday}" tabindex="4" navigator="true" yearRange="c-90:c" size="16" styleClass="calendar-control" locale="vi" />
+                    </div>
+                    <div class="form-group ">
+                        <label class="control-label">#{language.gender}</label>
+                        <p:selectOneRadio id="console" value="#{userController.selected.gender}" tabindex="6" styleClass=" form-control">
+                            <f:selectItem itemLabel="Nam" itemValue="#{1}" />
+                            <f:selectItem itemLabel="Nữ" itemValue="#{0}" />
+                        </p:selectOneRadio>
+                    </div>
+                    <c:if test="#{!userController.edit}">
+
+                        <div class="form-group ">
+                            <label class="control-label">#{language.re_password}*</label>
+                            <p:password id="rePassword" tabindex="8" size="16" styleClass=" form-control"/>
+                        </div>
+                    </c:if>
+                    <div class="form-group ">
+                        <label class="control-label">Mã điện thoại viên</label>
+                        <p:inputText  value="#{userController.selected.passcode}" tabindex="10" requiredMessage="#{language.phone_number} #{language.is_required}" required="false" size="16"  styleClass=" form-control">
+                        </p:inputText>
+                    </div>
+                </div>
+
+
+
+                <div class="col-lg-12">
+                    <div class="row-fluid text-center">
+                        <p:commandLink value="#{language.add}" rendered="#{!userController.edit}" tabindex="11"  actionListener="#{userController.addUser()}" ajax="true" process=":input_form" update=":input_form " styleClass="btn btn-primary btn-large hidden-print" />
+                        <p:commandLink value="#{language.update}" rendered="#{userController.edit}" tabindex="12" actionListener="#{userController.updateUser()}" ajax="true" process=":input_form" update=":input_form " styleClass="btn btn-primary btn-large hidden-print" />
+                        <p:spacer height="10" width="10"/>
+<!--                                  <p:commandLink value="#{language.reset}" rendered="#{!userController.edit}" actionListener="#{userController.resetForm()}" ajax="true" process="@this" update=":input_form" styleClass="btn btn-primary btn-large hidden-print" /> -->
+                        <!--                                  <p:spacer height="10" width="10"/> -->
+                        <p:commandLink value="Quay lại" action="user_list?faces-redirect=true" tabindex="13"  ajax="true" process="@this"  styleClass="btn btn-primary btn-large hidden-print" />
+
+                    </div>
+                </div>
+            </h:form>
+        </div>
+        <c:if test="#{userController.edit}">
+            <div class="row">
+                <h:form id="reset_form">
+                    <div class="col-lg-12">
+                        <label class="page-header"> Thiết lập lại mật khẩu</label>
+                    </div>
+                    <p:messages id="messages" closable="true" autoUpdate="false" class="col-lg-12"/>
+                    <div class="col-lg-6">
+
+                        <div class="form-group ">
+                            <label class="control-label">#{language.password}*</label>
+                            <p:password match="rePassword" required="true" validatorMessage="#{language.password} #{language.does_not_match}" requiredMessage="#{language.password} #{language.is_required}" value="#{userController.selected.password}" size="16" styleClass=" form-control"/>
+                        </div>
+
+
+
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-group ">
+                            <label class="control-label">#{language.re_password}*</label>
+                            <p:password id="rePassword"  size="16" styleClass=" form-control"/>
+                        </div>
+                    </div>
+                    <!--                 	<div class="col-lg-4"> -->
+
+                    <!--                 	</div> -->
+
+
+                    <div class="col-lg-12">
+                        <div class="row-fluid text-center">
+                            <p:commandLink value="#{language.change_password}" rendered="#{userController.edit}"  actionListener="#{userController.resetPassword()}" ajax="true" process=":reset_form" update=":reset_form " styleClass="btn btn-primary btn-large hidden-print" />
+                            <!--                                  <p:spacer height="10" width="10"/> -->
+                            <!--                                  <p:commandLink value="Quay lại" action="user_list?faces-redirect=true"   ajax="true" process="@this"  styleClass="btn btn-primary btn-large hidden-print" /> -->
+
+                        </div>
+                    </div>
+                </h:form>
+            </div>
+        </c:if>
+
+    </ui:define>
+</ui:composition>        
